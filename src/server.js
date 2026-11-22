@@ -20,6 +20,7 @@ const pkg = require('../package.json');
 
 const WEB = path.join(__dirname, '..', 'web');
 const PAGE = path.join(WEB, 'den.html');
+const Look = require('./look');
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const THEMES = ['ember', 'dusk', 'moss', 'daylight', 'frost'];
 const SETTINGS = {
@@ -388,7 +389,7 @@ class Den extends EventEmitter {
   }
 
   _page(res) {
-    const html = fs.readFileSync(PAGE, 'utf8').replace('__CONFIG__', () => JSON.stringify({ base: `/${this.token}/`, ...this.state() }).replace(/</g, '\\u003c'));
+    const html = Look.inject(fs.readFileSync(PAGE, 'utf8').replace('__CONFIG__', () => JSON.stringify({ base: `/${this.token}/`, ...this.state() }).replace(/</g, '\\u003c')), Look.read());
     return this._send(res, 200, html, 'text/html; charset=utf-8', {
       'Content-Security-Policy': `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self' http://127.0.0.1:${this.previewPort}; object-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
     });

@@ -95,16 +95,19 @@
   // the forest behind everything: night for the dark colours, day for the light ones
   var forest = null;
   var NIGHT = { ember: 1, dusk: 1, moss: 1 };
+  // light or dark for every app is set in pca: then den uses Daylight or Ember instead of a colour the other way
+  function theme() { var L = window.__LOOK__, t = settings.theme; if (L === 'light' && NIGHT[t]) return 'daylight'; if (L === 'dark' && !NIGHT[t]) return 'ember'; return t; }
+  addEventListener('lookchange', function () { applySettings(); });
   function scene() {
     if (!window.Forest) return;
     if (!forest) {
-      forest = Forest.start($('forest'), { night: function () { return !!NIGHT[settings.theme]; }, clear: [0.22, 0.78], share: 0.5, fps: 15, mascot: 'fox', scene: 'closeup' });
+      forest = Forest.start($('forest'), { night: function () { return !!NIGHT[theme()]; }, clear: [0.22, 0.78], share: 0.5, fps: 15, mascot: 'fox', scene: 'closeup' });
       document.addEventListener('keydown', function () { forest.hush(900); }, true); // typing comes first
     } else forest.redraw();
   }
   function applySettings() {
     var root = document.documentElement;
-    root.setAttribute('data-theme', settings.theme);
+    root.setAttribute('data-theme', theme());
     root.classList.toggle('flat', settings.glass === 'off');
     scene();
     root.style.setProperty('--size', (settings.size || 14) + 'px');
