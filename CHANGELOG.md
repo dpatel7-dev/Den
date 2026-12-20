@@ -1,6 +1,9 @@
 # What's new in den
 
 
+## 2.3.1
+- Windows: uninstalling finishes even when it has its own copy of Node (Windows won't delete a program while it runs, so the last of it goes a moment after).
+
 ## 2.3.0
 - **Light or dark, set once for every app:** press **L** in pca (or `pca look light`, `pca look dark`, `pca look auto`). When it's light, den uses Daylight; when it's dark, Ember (your own colours come back on auto).
 
