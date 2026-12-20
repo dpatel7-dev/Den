@@ -377,7 +377,8 @@ test('changes with git: status, the old version, commit, undo changes safely', {
   assert.equal(d.binned.length, 1);
   assert.ok(!fs.existsSync(path.join(root, 'b.txt')));
   assert.equal(F.bin()[0].path, 'b.txt');
-  assert.equal(fs.readFileSync(path.join(root, 'a.py'), 'utf8'), 'one\ntwo\n');
+  // (git on Windows puts the file back with Windows line endings if it's set up that way)
+  assert.equal(fs.readFileSync(path.join(root, 'a.py'), 'utf8').replace(/\r\n/g, '\n'), 'one\ntwo\n');
   assert.equal(F.version('a.py', F.history('a.py')[0].id), 'one\nTWO\nthree\n');
   const log = await G.log();
   assert.equal(log.items[0].subject, 'first');
